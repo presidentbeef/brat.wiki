@@ -1,1 +1,0 @@
-Please checkout the Brat site at "http://brat-lang.org":http://brat-lang.org
