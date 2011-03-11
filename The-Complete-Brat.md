@@ -382,6 +382,79 @@ But, in Brat, `null` is just an object. Actually, it is an object and a method, 
 
 `true` is like `false` and `null` except it is true and also called `true`. It's used when things are true.
 
+## Binary Operations
+
+Binary operations are functions involving a left hand side value and a right hand side value. Brat uses "infix" notation, which means the operator sits in the middle of everything like the birthday boy (or girl) on their birthday.
+
+Quite a few familiar mathematical operations are binary operations, like addition and multiplication and such.
+
+In Brat, these operations are really just method calls. In other words, the familiar
+
+    3 + 4
+
+is actually interpreted as
+
+    3.+(4)
+
+This may not surprise you, because you are wise and know of other languages that operate in a similar fashion. *However*, Brat is a little different. Binary operators are *really* and *truly* just syntactic sugar. All of them (except the assignment operator, which isn't). *This* may cause surprises for you, because some people expect some logical operators (such as "or" and "and") to [short-circuit](http://en.wikipedia.org/wiki/Short-circuit_evaluation). That is, once enough is known to determine the truthiness of a statement, evaluation halts.
+
+For example, take this common sight (WARNING: THIS IS NOT BRAT CODE):
+
+    something_something || abort("Failure, all is in ruins.")
+
+The idea here is that if `something_something` is `true`, then the program goes on its merry way. If, however, it is `false`, then execution is halted.
+
+This does not happen in Brat. There are two reasons. The first reason is that the code above would be interpreted like this:
+
+    something_something.||(abort("Failure, all is in ruins."))
+
+With `abort()` as a method argument, it surely needs to be evaluated before being passed into the method. And it is.
+
+The second reason is that all operators are methods, and all methods may be redefined. Therefore, all operators are treated equally. Brat does not know what `||` means to your object and does not presume to know.
+
+### Defining Binary Operations
+
+A binary operator may be any mix of symbols (`!?\-*+^@~/\><$_%=|&` ...and maybe others). When the operator is placed in between two expressions, it is called as a method on the left hand side expression with the right hand side as an argument:
+
+    knight = new
+    knight.=||----> = { rhs | p "Skewered #{rhs} with a sword!" }
+    knight =||----> "Bob"
+
+### Precedence
+
+Binary operators may be chained in any manner one sees fitting. After all, it is perfectly natural to do
+
+    1 + 2 - 3 * 5
+
+And now is where I mentioned that I *may* not have been *entirely* honest about no operators being given special treatment. In order to maintain some sanity in this hurricane of illogic, basic operator precedence is defined for common operators. This includes math operators. "*RAGE*" you rage, and you are right. But (back in the olden days) Brat used to do, like, whatever it wanted in this scenario, but while it may poke one's pride to think of how "pure" and "good" a language like that is, in the end it is silly to not have normal mathematical precedence for basic things. So My Dear Aunt Sally will remain satisfied. For now.
+
+One *may* wonder what precedence in Brat is like. That's cool. It's like this, from high to low:
+
+    ^
+    % / *
+    + -
+    >> <<
+    > < >= <=
+    !~ ~ != == <=>
+    &&
+    ||
+    Everything else
+
+### Using Binary Operators
+
+Okay, that's cool and all. But these things are still a little weird to me. What about short-circuiting, then? Is it out the window? No, of course not. The normal short-circuiting definition for `||` and `&&` works, you just need to put the right hand side into a function, that's all.
+
+    true || { p "not true!" }   #Does not print anything
+
+## Unary Operators
+
+Unary operators are pretty much like binary operators except like half as much. Also, unary operators go *in front* of their object, not making a mess in the middle of everything like binary operators do.
+
+    string.! = { "BANG! #{my}" }
+    p !"You are dead."
+
+Unary operators are kind of weird, though, because of parsing and whatnot. Use as sparingly but as awesomely as possible. Also, unary operators are why variable names begin with a letter. Blame it one them.
+
 ## Basic Brat Functions
 
 Technically, these are defined as methods on `object`, but we can ignore that for now.
