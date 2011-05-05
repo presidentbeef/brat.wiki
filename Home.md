@@ -16,6 +16,10 @@ Question about Brat? You could [insert it](https://github.com/presidentbeef/brat
 
 [[Arrays are Awesome]]
 
+## Make it.
+
+Thinking of contributing to Brat? Great! [[Here's how|contributing]].
+
 ## Look it.
 
 Checkout more on the [Brat site](http://brat-lang.org).
