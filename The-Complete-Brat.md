@@ -18,6 +18,23 @@ The syntax of Brat is supposed to be simple. Brat is relatively lenient about wh
 
 Brat does not have any keywords. Anything that looks like a keyword is just a function or possibly an object.
 
+## Comments
+
+Comments in Brat start with a pound sign (`#`). They can be one line, like this:
+
+    # This is a comment until the end of the line
+
+Or they can be over multiple lines, using `#*` and `*#` like this:
+
+    #* This is a comment
+      that starts on one line
+      and ends somewhere else!
+    *#
+
+Brat is not too picky about the whitespace inside comments, and comments may be nested.
+
+If a multiline comment opens with `#*` but never closes with `*#`, it will stretch to the end of the file. This can be useful, sometimes!
+
 ## Variables
 
 Variables are just the names we call things. Just labels to help us understand this crazy world we live in. They confer no meaning upon the things to which they refer. But they are useful for keeping track of values which we need later or again and again.
