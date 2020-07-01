@@ -53,7 +53,7 @@ Everything in Brat is either an *object* or a *function*. This keeps life simple
 
 ### Functions
 
-Functions in Brat are [closures](http://en.wikipedia.org/wiki/Closure_(computer_science\)). This means they can access variables from their surrounding scope and retain that access for their entire lifetime.
+Functions in Brat are [closures](http://en.wikipedia.org/wiki/Closure_(computer_science)). This means they can access variables from their surrounding scope and retain that access for their entire lifetime.
 
 **Defining Functions**
 
