@@ -12,7 +12,7 @@ Brat is an extremely eager language, which can be dangerous. The *only* way to d
 
 ## Syntax
 
-The syntax of Brat is supposed to be simple. Brat is relatively lenient about whitespace and tries to allow it where it makes sense (but not always).
+The syntax of Brat is supposed to be simple. Brat is relatively lenient about white space and tries to allow it where it makes sense (but not always).
 
 ## Keywords
 
@@ -60,7 +60,7 @@ Functions in Brat are [closures](http://en.wikipedia.org/wiki/Closure_(computer_
 Functions look like this:
 
     { required_argument, default_argument = true, *variable_length_args |
-        #The hash, number sign, octothorp, whatever, marks a one-line comment like this
+        # The hash, number sign, octothorp, whatever, marks a one-line comment like this
     }
 
 In the above example, there is a required argument, an argument with a default value, and a variable length argument which will suck up 0 or more arguments into an array. Should you use all three types, this is the required ordering. But you don't need to use all of them! Just what you need. If you don't need any, don't use any. The vertical bar `|` separates the parameter list from the "body" of the function. You do not need to use such a separator if you have no parameters. A new line is also not required after the separator. Do as you wish.
@@ -71,7 +71,7 @@ Functions can be called with or without parentheses.
 
 *Anyway*. Let's say you assign a function to a variable like so:
 
-    my_function = { }  #This is a totally empty function
+    my_function = { }  # This is a totally empty function
 
 Then you do this:
 
@@ -155,17 +155,17 @@ Yes, a confession. Please keep this between just the two of us (*Will Smith*). F
 
 [*You might wonder why. It's because Lua is this way and enforcing anything else leads to inconsistencies I would rather avoid.*]
 
-**Anything *Else?* **
+**Anything _Else?_**
 
 Yes, one more thing. What if you want to put a function in a variable, and then pass that variable into a different function? Remember, just using the variable will execute the function, and that's not what we want to do.
 
 For example:
 
-    dont_do_this = { f |  }  #Function that takes a single argument, does nothing
+    dont_do_this = { f |  }  # Function that takes a single argument, does nothing
 
-    say_hi = { p "Hi!!" }     #Function that prints 'hi'
+    say_hi = { p "Hi!!" }     # Function that prints 'hi'
 
-    dont_do_this say_hi   #Prints 'hi', returns null
+    dont_do_this say_hi   # Prints 'hi', returns null
 
 Hey! We said *don't* do that! (Try this code yourself to convince yourself of what's going on).
 
@@ -173,11 +173,11 @@ How do we get around this issue? With the "don't do that" operator, of course. I
 
 Adjusting the example above, we get:
 
-    dont_do_this = { f |  }  #Function that takes a single argument, does nothing
+    dont_do_this = { f |  }  # Function that takes a single argument, does nothing
 
-    say_hi = { p "Hi!!" }     #Function that prints 'hi'
+    say_hi = { p "Hi!!" }     # Function that prints 'hi'
 
-    dont_do_this ->say_hi   #Does nothing, returns null
+    dont_do_this ->say_hi   # Does nothing, returns null
 
 Ah, better. Now we can pass functions around via variables without concern.
 
@@ -211,7 +211,7 @@ This is how invocation works:
 
 Glad you asked. When assigning something other than a function to what otherwise looks like a method definition (i.e., that example above), the "something" you assign will get wrapped in a method. So, it's still objects and functions, but kind of behind the scenes and out of the way.
 
-    my_object.a_number = 1   #because we are number one
+    my_object.a_number = 1   # Because we are number one
 
 **My**
 
@@ -222,10 +222,10 @@ Also, the function is evaluated in the context of the object. This means any var
     my_object = object.new
     my_object.something = { my.something_else = 'hello' }
     my_object.something_further = { something_else }
-    my_object.something   #Sets my_object.something_else
-    my_object.something_further   #Returns "hello"
+    my_object.something   # Sets my_object.something_else
+    my_object.something_further   # Returns "hello"
 
-Be carefuly with `my`, though. It may not always be obvious what value it contains.
+Be careful with `my`, though. It may not always be obvious what value it contains.
 
 **Object Hierarchies or Whatever**
 
@@ -236,7 +236,7 @@ In Brat, there is a fairly simple relationship between objects. When you call `n
 
     my_second_object = my_first_object.new
 
-    my_second_object.awesome_method   #This would return "Awesome!" because it is
+    my_second_object.awesome_method   # This would return "Awesome!" because it is
 
 Here you can see that `my_second_object` "inherited" `awesome_method` from its parent. Now, a question may arise in your mind. *"What happens if a parent object changes the method?"* Well, then the child would be calling the new version.
 
@@ -247,22 +247,22 @@ Brat provides another mechanism for "inheriting" methods. It's a little odd, but
 Example:
 
     tomato = object.new
-    tomato.gross? = false   #Actually, this is wrong, because tomatoes are gross
+    tomato.gross? = false   # Actually, this is wrong, because tomatoes are gross
 
     hamburger = object.new
     hamburger.squish tomato
 
-    hamburger.gross?    #This returns "false" which is clearly not true
+    hamburger.gross?    # This returns "false" which is clearly not true
 
-    tomato.gross? = true   #Ah, the world has been set right
+    tomato.gross? = true   # Ah, the world has been set right
 
-    hamburger.gross?   #This still returns "false"!! OH NOES APOCALYPSE
+    hamburger.gross?   # This still returns "false"!! OH NOES APOCALYPSE
 
 [*Note to self: Create more coherent example.*]
 
 ## Literals
 
-Brat supports a few different kinds of literal values. In particular, it has numbers, strings, functions, arrays, hash tables, regular expressions, and...never mind, that's it.
+Brat supports a few different kinds of literal values. In particular, it has numbers, strings, symbols, functions, arrays, hash tables, regular expressions, and...never mind, that's it.
 
 ### Numbers
 
@@ -280,13 +280,13 @@ You can also put strings inside strings. Quantum physicists love this.<sup>1</su
 
 This `#{}` thing actually evaluates the code inside the string (just once) and then tries to replace itself with the value it returns. So, it could be anything.
 
+### Symbols
+
 There is also a shorter way to create strings: by prefixing them with a colon:
 
-    :this_is_a_string_too
+    :this_is_a_symbol
 
-This is just for convenience.
-
-[*"You mean they aren't symbols, like in Ruby or Lisp?" No. They once were, but in Lua all strings are immutable anyway.*]
+Symbols are like strings but they are immutable and only created once (per file :disappointed:), so they are handy when you need to use them over and over again.
 
 ### Functions
 
@@ -310,19 +310,19 @@ Just watch out for variables. They are greeeedy.
 Accessing arrays will probably look familiar. It uses square brackets again. Array indices start at `0`, just as [Dijkstra intended](http://www.cs.utexas.edu/users/EWD/ewd08xx/EWD831.PDF).
 
     my_array = [:a :b :c]
-    my_array[0]  #This returns "a"
+    my_array[0]  # This returns "a"
 
 You can also use negative indices, with `-1` being the last value in the array, `-2` being second-to-last, and so on.
 
-    my_arrays[-1]  #Returns "c"
+    my_arrays[-1]  # Returns "c"
 
 Slicing and dicing of arrays is also possible. Note that the result will be from the starting index to (and including) the ending index:
 
-    my_array[1, 2]  #Returns "[:b, :c]"
+    my_array[1, 2]  # Returns "[:b, :c]"
 
 If the end index is less than the starting index, then the indices are swapped. But the result is still in the original order:
 
-    my_array[-2, 0]  #Returns "[:a, :b]"
+    my_array[-2, 0]  # Returns "[:a, :b]"
 
 **Bounds Checking**
 
@@ -332,8 +332,8 @@ Brat is very liberal with what it accepts during array accesses. A single index 
 
 Values can be assigned to any integer index. A negative index will wrap around as above. It looks like this:
 
-    my_array = []  #empty array
-    my_array[10] = "hello"  #my_array is now: [null, null, null, null, null, null, null, null, null, null, "hello"]
+    my_array = []  # Empty array
+    my_array[10] = "hello"  # my_array is now: [null, null, null, null, null, null, null, null, null, null, "hello"]
 
 ### Hash Tables
 
@@ -371,13 +371,13 @@ Hash tables have a nifty syntax for using them in function calls. Basically, you
 
     f = { test | p test[:first] } 
 
-    f first: 1 second: 2  #Prints 1
+    f first: 1 second: 2  # Prints 1
 
 You can intermingle these kind of "keyword" arguments anywhere in your argument list, **but** they will be gathered into a single hash table and assigned to the last formal parameter.
 
 ### Regular Expressions
 
-Causing all kinds of parsing headaches, regular expressions are denoted by backslashes `/ /`. They are pretty basic at the moment. They are implemented using [Oniguruma](http://www.geocities.jp/kosako3/oniguruma/), which is the same regular expression engine that [Ruby](http://ruby-lang) uses. That means that pretty much any documentation for Ruby regular expressions (in terms of syntax) will apply to Brat, too. Probably.
+Causing all kinds of parsing headaches, regular expressions are denoted by backslashes `/ /`. They are pretty basic at the moment. They are implemented using [Oniguruma](http://www.geocities.jp/kosako3/oniguruma/), which is the same regular expression engine that [Ruby](http://ruby-lang) _used to_ use. That means that pretty much any documentation for Ruby regular expressions (in terms of syntax) will apply to Brat, too. Probably.
 
 [*Note to whomever: should expand this section.*]
 
@@ -461,7 +461,7 @@ One *may* wonder what precedence in Brat is like. That's cool. It's like this, f
 
 Okay, that's cool and all. But these things are still a little weird to me. What about short-circuiting, then? Is it out the window? No, of course not. The normal short-circuiting definition for `||` and `&&` works, you just need to put the right hand side into a function, that's all.
 
-    true || { p "not true!" }   #Does not print anything
+    true || { p "not true!" }   # Does not print anything
 
 ## Unary Operators
 
@@ -499,7 +499,7 @@ But always remember Brat's greediness! These are just function calls, so be care
 
 *Ew, guts.*
 
-Brat is parsed and compiled via a Ruby library called [Treetop](http://treetop.rubyforge.org/). The parser uses a [parsing expression grammar](http://en.wikipedia.org/wiki/Parsing_expression_grammar) to parse Brat code and spit out [Lua](http://www.lua.org/) code. One day, this dependency on Ruby and Treetop will be removed. One day.
+Brat is written in Brat and also Lua. It compiles to Lua and runs on [MoonJIT](https://github.com/moonjit/moonjit). That means your code might get Just-In-Time compiled down to machine code. So sometimes it can be quite fast.
 
 ### Files
 
@@ -516,9 +516,11 @@ With no arguments, Interactive Brat will start up. Anything else is assumed to b
 
 **Parser**
 
-The main part of the parser is located in `parser/brat.treetop`. Helper functions are in `parser/parser-extensions.rb`.
+Brat's parser and compiler is all written in Brat.
 
-`parser/parse.rb` is used to parse Brat code and spit out Lua code. Basically, `bin/brat` launches the script and passes it Brat code, and then it passes back Lua code. Hopefully this will be made redundant some day. Some day...
+Brat uses a [parsing expression grammar](https://en.wikipedia.org/wiki/Parsing_expression_grammar) defined [here](https://github.com/presidentbeef/brat/blob/main/stdlib/parser/parser.peg).
+
+The parser and compiler live in [stdlib/parser](https://github.com/presidentbeef/brat/tree/main/stdlib/parser)
 
 **Core**
 
